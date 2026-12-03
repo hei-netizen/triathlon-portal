@@ -315,8 +315,8 @@ button:active,.copy:active,.btn:active,.tile:active{transform:scale(.97)}
   <div class="adminlinje" id="adminlinje" hidden><span><b>Admin-visning.</b> Du ser portalen slik kunden ser den, pluss skjulte annonser. Det du godkjenner her, sendes ikke til Make.</span><a href="#" id="loggut">Logg ut</a></div>
   <p id="tomt" class="lead" hidden>Nye annonser kommer her snart.</p>
   <div id="seksjoner"></div>
+  <section id="sec-nei" style="padding-top:20px" hidden><h2>Ikke godkjent</h2><div class="adgrid" id="g-nei"></div></section>
   <section id="sec-ok" style="padding-top:20px" hidden><h2>Godkjent</h2><div class="adgrid" id="g-ok"></div></section>
-  <section id="sec-nei" style="padding-top:44px" hidden><details><summary style="cursor:pointer;font-size:22px;font-weight:700;padding:14px 0;border-top:1px solid #ddd">Ikke godkjent av dere <span id="nei-antall"></span> · trykk for å se</summary><p style="margin:4px 0 14px;color:var(--muted)">Annonser dere har sagt nei til. De går ikke på Meta.</p><div class="adgrid" id="g-nei"></div></details></section>
 </div>
 <link rel="preconnect" href="https://wzgjpwzyazmchipikotp.supabase.co" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -348,7 +348,7 @@ function kort(a){const el=document.createElement(a.type==='video'?'div':'figure'
 const LIVE={live:['Live nå','#1f7a3d','#e5f4ea'],pauset:['Pauset','#6b6b6b','#eee'],til_godkjenning:['Hos Meta for godkjenning','#8a5a00','#fdf1d8'],avvist_av_meta:['Avvist av Meta','#a12a2a','#fbe4e4',1],ikke_publisert:['Ikke publisert ennå','#6b6b6b','#eee',1]};
 function liveMerke(a,el){el.querySelectorAll('.live-chip').forEach(x=>x.remove());let v=LIVE[a.live_status];
  /* «Går nå på Meta»-seksjonen: alltid live-merke, også før kunden har godkjent (Jona 03.12.2026) */
- const gaar=/^Går nå/i.test(a.seksjon||'')&&a.status!=='ikke_godkjent';if(gaar&&a.live_status!=='pauset')v=LIVE.live;
+ const gaar=/^Går nå/i.test(a.seksjon||'');if(gaar&&a.live_status!=='pauset')v=LIVE.live;
  if(!v||(!a.live_sjekket&&!gaar))return;if((v[3]||a.status!=='godkjent')&&!admin&&!gaar)return;
  const c=document.createElement('span');c.className='chip live-chip';c.textContent=v[0];c.style.cssText='color:'+v[1]+';background:'+v[2]+';border-color:transparent';
  c.title=a.live_sjekket?'Sjekket mot Meta '+new Date(a.live_sjekket).toLocaleDateString('nb-NO'):'Går på Meta nå';el.querySelector('.chip').after(c)}
@@ -359,7 +359,7 @@ function plasser(a,el){const c=el.querySelector('.chip'),k=el.querySelector('.ad
  liveMerke(a,el);
  el.classList.toggle('bred',el.classList.contains('vidrow')&&el.parentNode!==hjem.get(a.id))}
 function tell(){document.querySelectorAll('#seksjoner section').forEach(s=>{s.hidden=!s.querySelector('.ad');s.querySelectorAll('[data-del]').forEach(d=>{const g=d.nextElementSibling;g.hidden=!g.children.length;d.hidden=g.hidden||d.dataset.dobbel==='1'})});
- $('sec-nei').hidden=!$('g-nei').children.length;if($('nei-antall'))$('nei-antall').textContent='('+$('g-nei').children.length+')';$('sec-ok').hidden=!$('g-ok').children.length;
+ $('sec-nei').hidden=!$('g-nei').children.length;$('sec-ok').hidden=!$('g-ok').children.length;
  const b=document.querySelector('.pnav a.on .badge'),n=ads.filter(a=>a.synlig&&a.status==='forslag').length;if(b){b.textContent=n;b.hidden=!n}}
 async function lagre(a,status,kommentar){const forrige={status:a.status,kommentar:a.kommentar};a.status=status;a.kommentar=kommentar||null;plasser(a,document.querySelector('[data-id="'+a.id+'"]'));tell();
  const{error}=await SB.from('annonser').update({status,kommentar:kommentar||null}).eq('id',a.id);
