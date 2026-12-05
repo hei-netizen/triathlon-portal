@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Triathlon desemberstatus</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: én kolonne for skjermopptak, seksjoner i rekkefølgen status → hvorfor → plan → det vi trenger fra dere */
+:root{
+  --bg:#F6F5F0; --surface:#FFFFFF; --fg:#16201B; --muted:#5B655F; --line:#DEDDD3;
+  --green:#0F3324; --gold:#B58E2E; --gold-soft:#F3E8C8; --bad:#B23A2E; --good:#2F7A4F;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1512; --surface:#16201B; --fg:#ECEDE6; --muted:#A3ACA6; --line:#2A3630;
+  --green:#7FBF9C; --gold:#D9B45A; --gold-soft:#2E2817; --bad:#E07A6E; --good:#7CC79A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1512; --surface:#16201B; --fg:#ECEDE6; --muted:#A3ACA6; --line:#2A3630;
+  --green:#7FBF9C; --gold:#D9B45A; --gold-soft:#2E2817; --bad:#E07A6E; --good:#7CC79A; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,5vw,44px);font-weight:800;color:var(--green)}
+h2{font-size:24px;font-weight:700}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}
+header{display:flex;flex-direction:column;gap:10px;border-bottom:2px solid var(--gold);padding-bottom:22px}
+header p{margin:0;color:var(--muted);max-width:62ch}
+section{display:flex;flex-direction:column;gap:16px}
+.lead{font-size:20px;margin:0;max-width:60ch}
+ol.three{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ol.three li{display:grid;grid-template-columns:36px 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+ol.three .n{font-family:var(--display);font-weight:800;font-size:22px;color:var(--gold)}
+ol.three b{display:block;margin-bottom:2px}
+ol.three span.t{color:var(--muted)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--muted);font-weight:600}
+td.now,th.now{background:var(--gold-soft);font-weight:600}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(150px,240px) 1fr 64px;gap:12px;align-items:center}
+.bar .lbl{font-size:15px}
+.bar .track{height:22px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar .fill{height:100%;background:var(--green);border-radius:4px}
+.bar.now .fill{background:var(--bad)}
+.bar .val{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.note{color:var(--muted);font-size:15px;margin:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.card h3{font-family:var(--display);font-size:17px;margin:0 0 8px}
+.card ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.ok h3{color:var(--good)}
+.ask{border:2px solid var(--gold);background:var(--gold-soft)}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.date{border-left:3px solid var(--gold);padding:4px 12px}
+.date b{font-family:var(--display);font-size:18px;display:block}
+.date span{color:var(--muted);font-size:15px}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:520px){.bar{grid-template-columns:1fr 56px}.bar .lbl{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Arcads × Triathlon · 5. desember 2026</div>
+    <h1>Status desember</h1>
+    <p>Hvor vi står etter Black Month, hvorfor salget har falt den første uka i desember, og hva vi gjør fram til siste bestillingsdag 17.12.</p>
+  </header>
+
+  <section>
+    <h2>Kort fortalt</h2>
+    <p class="lead">Salget i desember ligger omtrent der det var i oktober. Black Month og fjorårets desember var sterkere, og det skyldes mest tre ting:</p>
+    <ol class="three">
+      <li><span class="n">1</span><div><b>Juletilbudet er svakere enn både Black Month og fjoråret</b><span class="t">En boxer koster nå ca. 99 kr i både 5- og 10-pakken. I desember i fjor kostet den 79 kr, og i Black Month 83–91 kr.</span></div></li>
+      <li><span class="n">2</span><div><b>De faste kundene handlet i Black Week</b><span class="t">60 % av ordrene i Black Week kom fra kunder som har kjøpt før. De har fylt skuffen, og nå kjøper færre av dem.</span></div></li>
+      <li><span class="n">3</span><div><b>Mange endringer på kort tid</b><span class="t">Annonser, sider og tilbud ble byttet 30.11–04.12. Annonseplattformene trenger ro for å lære hva som selger.</span></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Tallene per dag</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th></th><th>Oktober</th><th>Black Week</th><th class="now">1.–4. des</th><th>Des i fjor</th></tr></thead>
+        <tbody>
+          <tr><td>Omsetning</td><td>10 692 kr</td><td>20 051 kr</td><td class="now">7 295 kr</td><td>12 203 kr</td></tr>
+          <tr><td>Ordre</td><td>12,6</td><td>24,8</td><td class="now">9,5</td><td>23,5</td></tr>
+          <tr><td>Nye kunder</td><td>7,4</td><td>10,1</td><td class="now">6,0</td><td>–</td></tr>
+          <tr><td>Kunder som har kjøpt før</td><td>5,2</td><td>14,6</td><td class="now">3,5</td><td>–</td></tr>
+          <tr><td>Pris 5-pk / 10-pk</td><td>549 / 990</td><td>549+1 / 990+2</td><td class="now">499 / 990</td><td>395 / 790</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Kilde: Shopify. Desember har bare 4 hele dager, så tallene viser retning, ikke en fasit.</p>
+  </section>
+
+  <section>
+    <h2>Pris per boxer</h2>
+    <div class="bars">
+      <div class="bar"><span class="lbl">Des i fjor (395 / 790)</span><div class="track"><div class="fill" style="width:79%"></div></div><span class="val">79 kr</span></div>
+      <div class="bar"><span class="lbl">Black Month: kjøp 10, få 12</span><div class="track"><div class="fill" style="width:83%"></div></div><span class="val">83 kr</span></div>
+      <div class="bar"><span class="lbl">Black Month: kjøp 5, få 6</span><div class="track"><div class="fill" style="width:91%"></div></div><span class="val">91 kr</span></div>
+      <div class="bar now"><span class="lbl">Nå: 10-pakke 990</span><div class="track"><div class="fill" style="width:99%"></div></div><span class="val">99 kr</span></div>
+      <div class="bar now"><span class="lbl">Nå: 5-pakke 499</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">100 kr</span></div>
+    </div>
+    <p class="note">I fjor ble Black Week-prisen holdt helt til jul, og desember ble nesten like sterk som Black Week. I år er 10-pakken ikke billigere per boxer enn to 5-pakker, så færre velger den.</p>
+  </section>
+
+  <section>
+    <h2>Det som fungerer</h2>
+    <div class="grid2">
+      <div class="card ok"><h3>Teknikken er i orden</h3><ul><li>Kjøp blir målt riktig i Meta og Google.</li><li>Kassen fungerer: 75–90 % av påbegynte kjøp blir fullført.</li><li>Alle produktene er godkjent i Google Shopping.</li></ul></div>
+      <div class="card ok"><h3>Etterspørselen er der</h3><ul><li>Like mange søker på Triathlon på Google som i november.</li><li>Annonsene er billigere å vise enn i november.</li><li>Nye kunder per dag er nesten på oktobernivå.</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dette gjør vi nå</h2>
+    <div class="grid2">
+      <div class="card"><h3>Google</h3><ul><li>Samler budsjettet på juleannonsene som sender folk til julesiden. Den generelle gruppa som sender til forsiden, har solgt dårlig.</li><li>Får 5-pakken inn i Shopping-annonsene.</li></ul></div>
+      <div class="card"><h3>Meta</h3><ul><li>Flytter penger fra annonser som ikke selger, til dem som gjør det.</li><li>Tar inn ny video med ekte stemmer (godkjent av Kjetil).</li><li>Lar oppsettet stå i ro slik at Meta får lære.</li></ul></div>
+      <div class="card"><h3>Nettsiden</h3><ul><li>Retter sporingen på julesiden, slik at Meta ser besøkende der.</li><li>Retter gammel pris (110 kr per boxer) i én tabell.</li><li>Rydder i gamle påstander på produktsidene.</li></ul></div>
+      <div class="card"><h3>Ro</h3><ul><li>Ingen nye ombygginger før vi har lest av tallene 9.–11.12.</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Det vi trenger fra dere</h2>
+    <div class="grid2">
+      <div class="card ask"><h3>Et sterkere tilbud på 10-pakken til 17.12</h3><ul><li><b>A:</b> «Kjøp 10, få 12» for 990 kr, som solgte godt i Black Month.</li><li><b>B:</b> 10-pakken for 790 kr, som i desember i fjor.</li><li>Bekreft innkjøpspris og margin, så regner vi på det. Med 790 kr må det selges ca. 35 % flere 10-pakker for å tjene like mye (ved 80 % margin).</li></ul></div>
+      <div class="card ask"><h3>Tre korte avklaringer</h3><ul><li>Er det sendt julemail til eksisterende kunder? Det er den billigste måten å nå dem på.</li><li>Hentested koster 265 kr i kassen. Er det riktig?</li><li>Gjelder 5 for 499 også etter 20.12?</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Viktige datoer</h2>
+    <div class="dates">
+      <div class="date"><b>8.–9. des</b><span>Første avlesning av Google og juleannonsene på Meta</span></div>
+      <div class="date"><b>11. des</b><span>Avlesning av ny forside og Google-endringen</span></div>
+      <div class="date"><b>17. des</b><span>Siste bestillingsdag før jul</span></div>
+      <div class="date"><b>18.–24. des</b><span>Lavere budsjett. Salget halverte seg denne uka i fjor.</span></div>
+    </div>
+  </section>
+
+  <footer>Arcads · tall hentet 5.12.2026 fra Shopify, Meta og Google Ads</footer>
+</div>
+</body>
+</html>
