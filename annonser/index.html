@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Triathlon: annonsene som går nå</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#FFFFFF;--fg:#141A17;--muted:#5C6660;--line:#E2E4DF;--soft:#F4F5F2;--green:#0F3324;--hl:#FFF4D6;
+--d:"Archivo","Helvetica Neue",Arial,sans-serif;--b:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--b)}
+.w{max-width:1180px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+header.top{padding:40px 0 20px}
+h1,h2,h3{font-family:var(--d);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,44px);font-weight:800}
+h2{font-size:clamp(24px,3.6vw,32px);font-weight:800}
+h3{font-size:20px;font-weight:800}
+p{margin:0}
+.muted{color:var(--muted);font-size:15px}
+.sub{margin-top:10px;color:var(--muted);font-size:17px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-block:10px}
+nav a{flex:none;padding:8px 14px;border-radius:999px;color:var(--fg);text-decoration:none;font-weight:600;font-size:15px;background:var(--soft)}
+nav a:hover{background:var(--line)}
+.fmt{margin-left:auto;display:flex;flex:none;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.fmt button{border:0;background:#fff;font:600 14px var(--b);padding:8px 14px;cursor:pointer;color:var(--muted)}
+.fmt button[aria-pressed=true]{background:var(--green);color:#fff}
+main{display:flex;flex-direction:column;gap:64px;padding-block:36px 80px}
+.kanal{display:flex;flex-direction:column;gap:32px}
+.kanal>.hd{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--green);padding-bottom:12px}
+.sett{display:flex;flex-direction:column;gap:14px}
+.sett .hd{display:flex;flex-direction:column;gap:2px}
+.ant{display:inline-block;font:600 13px var(--b);background:var(--soft);color:var(--muted);border-radius:999px;padding:2px 9px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;align-items:start}
+.ad{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.media{background:var(--soft);aspect-ratio:4/5}
+body.story .media{aspect-ratio:9/16}
+.media .zoom{height:100%}
+.media img,.media video{display:block;width:100%;height:100%;object-fit:contain}
+.zoom{border:0;padding:0;background:none;cursor:zoom-in;display:block;width:100%}
+.zoom:focus-visible,nav a:focus-visible,.fmt button:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.txt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.navn{font-weight:600;font-size:15px}
+.kode{font:600 12px var(--b);background:var(--soft);color:var(--muted);border-radius:6px;padding:2px 6px}
+.body{font-size:14.5px;white-space:pre-line;color:#2B332F;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.body.open{display:block}
+.tittel{font-weight:600;font-size:14.5px;border-top:1px solid var(--line);padding-top:8px}
+.txt a{font-size:14px;color:var(--green);font-weight:600}
+.serp{border:1px solid var(--line);border-radius:14px;padding:18px 20px;max-width:680px;display:flex;flex-direction:column;gap:4px}
+.serp .spons{font-weight:700;font-size:13px}
+.serp .url{font-size:14px;color:var(--muted)}
+.serp .h{font-size:20px;color:#1A0DAB;line-height:1.3}
+.serp .d{font-size:15px;color:#3C4043}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:15px}
+.lbl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:10px}
+.chips{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:var(--soft);border-radius:8px;padding:6px 10px;font-size:14.5px}
+.lines{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:15px;max-width:760px}
+.masonry{columns:5 180px;column-gap:12px}
+.masonry .zoom{margin-bottom:12px;break-inside:avoid;border-radius:10px;overflow:hidden;background:var(--soft)}
+.masonry img{display:block;width:100%;height:auto}
+.ytgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.yt{position:relative;display:block;border-radius:10px;overflow:hidden;background:#000}
+.yt img{display:block;width:100%;height:auto;opacity:.9}
+.yt span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.75);color:#fff;font:600 13px var(--b);padding:5px 10px;border-radius:999px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:rgba(10,14,12,.86)}
+dialog img{display:block;max-width:96vw;max-height:92vh;width:auto;height:auto;border-radius:8px;cursor:zoom-out}
+footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-block:20px 48px}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.txt{padding:10px 12px 12px}.body{-webkit-line-clamp:3}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+<h1>Annonsene som går nå</h1>
+<p class="sub">Triathlon Wear på Meta og Google. Oppdatert 6. desember 2026.</p>
+</div></header>
+<nav aria-label="Hopp til"><div class="w">
+<a href="#meta">Meta (22)</a><a href="#sok">Google Søk</a><a href="#pmax">Google PMax</a><a href="#shopping">Shopping</a>
+<div class="fmt" role="group" aria-label="Bildeformat"><button type="button" data-f="feed" aria-pressed="true">Feed</button><button type="button" data-f="story" aria-pressed="false">Story</button></div>
+</div></nav>
+<main class="w">
+<section class="kanal" id="meta"><div class="hd"><h2>Facebook og Instagram</h2>
+<p class="muted">22 annonser går nå. Trykk på et bilde for å se det stort. Bytt mellom Feed og Story øverst.</p></div>
+<section class="sett"><div class="hd"><h3>Juletilbudet: 5 for 499 kr <span class="ant">4</span></h3><p class=muted>Går til folk som ikke kjenner Triathlon fra før.</p></div><div class="grid"><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Snap Står på ønskelista Kjetil"><img data-feed="img/m_120249173039850678_feed.jpg" data-story="img/m_120249173039850678_story.jpg" src="img/m_120249173039850678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Snap Står på ønskelista Kjetil"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">J26</span> Snap Står på ønskelista Kjetil</p>
+<p class="body">Står boxere på ønskelista i år? Våre har lange ben som blir liggende på låret. 5 for 499 kr.</p>
+<p class="tittel">Boxere som ikke kryper opp</p>
+<a href="https://www.instagram.com/p/Dgcs3ueg4nw/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Snap Mamma spurte"><img data-feed="img/m_120249172988260678_feed.jpg" data-story="img/m_120249172988260678_story.jpg" src="img/m_120249172988260678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Snap Mamma spurte"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">J22</span> Snap Mamma spurte</p>
+<p class="body">Vet du ikke hva han ønsker seg til jul? Boxere som ikke kryper opp er et trygt svar. 5 for 499 kr.</p>
+<p class="tittel">5 bambusboxere for 499 kr</p>
+<a href="https://www.instagram.com/p/DgcsxqRA1qZ/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Fiks skuffen for 499"><img data-feed="img/m_120249168416420678_feed.jpg" src="img/m_120249168416420678_feed.jpg" width="1080" height="1920" loading="lazy" alt="Fiks skuffen for 499"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">J4</span> Fiks skuffen for 499</p>
+<p class="body">Har boxerne i skuffen begynt å få hull, er jula et fint tidspunkt å bytte dem ut. Nå får du fem bambusboxere for 499, og da betaler du 100 kroner per boxer i stedet for 199.</p>
+<p class="tittel">Fiks skuffen for 499 kr</p>
+<a href="https://www.instagram.com/p/DgcJNZjAlgc/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: 4 grunner jul 5 for 499"><img data-feed="img/m_120249168248740678_feed.jpg" src="img/m_120249168248740678_feed.jpg" width="1080" height="1920" loading="lazy" alt="4 grunner jul 5 for 499"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">J10</span> 4 grunner jul 5 for 499</p>
+<p class="body">Bambusboxerne våre kryper ikke opp, de puster godt og klør ikke. Til jul har vi satt ned fem boxere fra 549 til 499 kroner, og over 800 kunder gir dem 4,7 av 5.</p>
+<p class="tittel">5 bambusboxere for 499 kr</p>
+<a href="https://www.instagram.com/p/DgcJNYagtWD/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article></div></section><section class="sett"><div class="hd"><h3>Vinnerne <span class="ant">4</span></h3><p class=muted>Annonsene som har solgt best over tid.</p></div><div class="grid"><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Test 1 ny drakt"><img data-feed="img/m_120249093506260678_feed.jpg" data-story="img/m_120249093506260678_story.jpg" src="img/m_120249093506260678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Test 1 ny drakt"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">1A 01b</span> Test 1 ny drakt</p>
+<p class="body">Myke bambusboxere med lange ben som blir liggende der de skal. Over 800 kunder gir dem 4,7 av 5.</p>
+<p class="tittel">Boxere som holder seg på plass</p>
+<a href="https://www.instagram.com/p/DgZXb7WAQRV/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Begrenset tilbud 50 % bilde (Test 4)"><img data-feed="img/m_120249093512920678_feed.jpg" data-story="img/m_120249093512920678_story.jpg" src="img/m_120249093512920678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Begrenset tilbud 50 % bilde (Test 4)"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">1A 10</span> Begrenset tilbud 50 % bilde (Test 4)</p>
+<p class="body">Myke bambusboxere med lange ben som blir liggende der de skal. Over 800 kunder gir dem 4,7 av 5.</p>
+<p class="tittel">Boxere som holder seg på plass</p>
+<a href="https://www.instagram.com/p/DgZXdlTgLuG/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Over 1 million solgt i Norge bilde"><img data-feed="img/m_120249093511590678_feed.jpg" data-story="img/m_120249093511590678_story.jpg" src="img/m_120249093511590678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Over 1 million solgt i Norge bilde"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">1A 09</span> Over 1 million solgt i Norge bilde</p>
+<p class="body">Myke bambusboxere med lange ben som blir liggende der de skal. Over 800 kunder gir dem 4,7 av 5.</p>
+<p class="tittel">Boxere som holder seg på plass</p>
+<a href="https://www.instagram.com/p/DgZXcKoA0yv/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Test 1"><img data-feed="img/m_120249093689970678_feed.jpg" src="img/m_120249093689970678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Test 1"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">1A 01</span> Test 1</p>
+<p class="body">🔥 Over 1 million solgte – og det er ikke uten grunn!
+
+Triathlon boxeren er kjent for: 
+✅ Perfekt passform
+✅ Pustende bambus
+✅ Null gnaging
+✅ Komfort som varer
+
+🎁 Nå får du opp til 63 % rabatt – klikk og prøv selv!</p>
+<p class="tittel">Superpriser på pakkeløsninger</p>
+<a href="https://www.instagram.com/p/DgNxYNIAEbh/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article></div></section><section class="sett"><div class="hd"><h3>Vinnerbudskap i ny drakt <span class="ant">2</span></h3><p class=muted>Samme budskap som vinnerne, nye bilder og video.</p></div><div class="grid"><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: REMIX anmeldelse sander foto"><img data-feed="img/m_120249093524830678_feed.jpg" data-story="img/m_120249093524830678_story.jpg" src="img/m_120249093524830678_feed.jpg" width="1080" height="1080" loading="lazy" alt="REMIX anmeldelse sander foto"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">1B 06</span> REMIX anmeldelse sander foto</p>
+<p class="body">Myke bambusboxere med lange ben som blir liggende der de skal. Over 800 kunder gir dem 4,7 av 5.</p>
+<p class="tittel">Boxere som holder seg på plass</p>
+<a href="https://www.instagram.com/p/DgZXeL3gYWZ/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><video controls playsinline preload="none" poster="img/m_120249093697190678_poster.jpg"><source src="img/m_120249093697190678.mp4" type="video/mp4"></video></div>
+<div class="txt">
+<p class="navn"><span class="kode">1B 10</span> Boxere Video gammel <span class="kode">Video</span></p>
+<p class="body">🔥 Over 1 million par solgt – og det er ikke uten grunn!
+
+Triathlon bambus-boxere er kjent for:
+✅ Perfekt passform 
+✅ Pustende bambus
+✅ Null kløing 
+✅ Naturlig antibakteriell
+✅ Komfort som varer
+
+⭐ Vurdert til 4,8/5 av over 1 000 fornøyde kunder
+
+🔥 Nå får du 5 par for 549 kr (vanligvis 995 kr)</p>
+<p class="tittel">Triathlon - Bambus boxere</p>
+<a href="https://www.instagram.com/p/DgNxbghg32-/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article></div></section><section class="sett"><div class="hd"><h3>Nye ideer til nye kunder <span class="ant">2</span></h3><p class=muted>Nye vinkler som testes mot folk som ikke kjenner Triathlon.</p></div><div class="grid"><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Ga du opp boxere fordi de krøp opp"><img data-feed="img/m_120249093590830678_feed.jpg" data-story="img/m_120249093590830678_story.jpg" src="img/m_120249093590830678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Ga du opp boxere fordi de krøp opp"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">3A 11</span> Ga du opp boxere fordi de krøp opp</p>
+<p class="body">Boxere som kryper opp i skrittet er noe av det mest irriterende som finnes. Våre har lengre ben, så de holder seg på plass hele dagen, og bambusen er mykere enn bomull. 4,7 av 5 fra over 800 kunder.</p>
+<p class="tittel">Boxere som holder seg på plass</p>
+<a href="https://www.instagram.com/p/DgNx4qeAnIl/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Snap Glemmer at jeg har dem på"><img data-feed="img/m_120249093589280678_feed.jpg" data-story="img/m_120249093589280678_story.jpg" src="img/m_120249093589280678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Snap Glemmer at jeg har dem på"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">3A 10</span> Snap Glemmer at jeg har dem på</p>
+<p class="body">Boxere som kryper opp i skrittet er noe av det mest irriterende som finnes. Våre har lengre ben, så de holder seg på plass hele dagen, og bambusen er mykere enn bomull. 4,7 av 5 fra over 800 kunder.</p>
+<p class="tittel">Boxere som holder seg på plass</p>
+<a href="https://www.instagram.com/p/DgNx4drAF7L/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article></div></section><section class="sett"><div class="hd"><h3>Til de som har vært i butikken <span class="ant">10</span></h3><p class=muted>Vises til folk som har besøkt nettbutikken uten å kjøpe.</p></div><div class="grid"><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Anmeldelse i chat Sander (dialekt)"><img data-feed="img/m_120249093595010678_feed.jpg" data-story="img/m_120249093595010678_story.jpg" src="img/m_120249093595010678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Anmeldelse i chat Sander (dialekt)"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">3B 02</span> Anmeldelse i chat Sander (dialekt)</p>
+<p class="body">Over 800 kunder gir bambusboxerne våre 4,7 av 5. De er myke, puster godt og blir liggende på låret hele dagen. Fri frakt over 599 kr.</p>
+<p class="tittel">Boxere som holder seg på plass</p>
+<a href="https://www.instagram.com/p/DgZXohqgc5W/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Anmeldelse i chat Stein"><img data-feed="img/m_120249093604670678_feed.jpg" data-story="img/m_120249093604670678_story.jpg" src="img/m_120249093604670678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Anmeldelse i chat Stein"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">3B 06</span> Anmeldelse i chat Stein</p>
+<p class="body">Over 800 kunder gir bambusboxerne våre 4,7 av 5. De er myke, puster godt og blir liggende på låret hele dagen. Fri frakt over 599 kr.</p>
+<p class="tittel">Boxere som holder seg på plass</p>
+<a href="https://www.instagram.com/p/DgZXnDTAHm3/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: 78 år. Aldri hatt en bedre boxer."><img data-feed="img/m_120249093606640678_feed.jpg" data-story="img/m_120249093606640678_story.jpg" src="img/m_120249093606640678_feed.jpg" width="1080" height="1080" loading="lazy" alt="78 år. Aldri hatt en bedre boxer."></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">3B 07</span> 78 år. Aldri hatt en bedre boxer.</p>
+<p class="body">Over 800 kunder gir bambusboxerne våre 4,7 av 5. De er myke, puster godt og blir liggende på låret hele dagen. Fri frakt over 599 kr.</p>
+<p class="tittel">Boxere som holder seg på plass</p>
+<a href="https://www.instagram.com/p/DgZXmU9gXuU/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Anmeldelse i chat Jørn"><img data-feed="img/m_120249093599470678_feed.jpg" data-story="img/m_120249093599470678_story.jpg" src="img/m_120249093599470678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Anmeldelse i chat Jørn"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">3B 04</span> Anmeldelse i chat Jørn</p>
+<p class="body">Over 800 kunder gir bambusboxerne våre 4,7 av 5. De er myke, puster godt og blir liggende på låret hele dagen. Fri frakt over 599 kr.</p>
+<p class="tittel">Boxere som holder seg på plass</p>
+<a href="https://www.instagram.com/p/DgZXkhmAl_9/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Anmeldelse i chat Kai"><img data-feed="img/m_120249093592870678_feed.jpg" data-story="img/m_120249093592870678_story.jpg" src="img/m_120249093592870678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Anmeldelse i chat Kai"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">3B 01</span> Anmeldelse i chat Kai</p>
+<p class="body">Over 800 kunder gir bambusboxerne våre 4,7 av 5. De er myke, puster godt og blir liggende på låret hele dagen. Fri frakt over 599 kr.</p>
+<p class="tittel">Boxere som holder seg på plass</p>
+<a href="https://www.instagram.com/p/DgZXiqsgnph/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Anmeldelse i chat Lennart"><img data-feed="img/m_120249093596800678_feed.jpg" data-story="img/m_120249093596800678_story.jpg" src="img/m_120249093596800678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Anmeldelse i chat Lennart"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">3B 03</span> Anmeldelse i chat Lennart</p>
+<p class="body">Over 800 kunder gir bambusboxerne våre 4,7 av 5. De er myke, puster godt og blir liggende på låret hele dagen. Fri frakt over 599 kr.</p>
+<p class="tittel">Boxere som holder seg på plass</p>
+<a href="https://www.instagram.com/p/DgZXkhTAGGg/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Boxeren som blir liggende (piler)"><img data-feed="img/m_120249093612030678_feed.jpg" data-story="img/m_120249093612030678_story.jpg" src="img/m_120249093612030678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Boxeren som blir liggende (piler)"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">3B 10</span> Boxeren som blir liggende (piler)</p>
+<p class="body">Over 800 kunder gir bambusboxerne våre 4,7 av 5. De er myke, puster godt og blir liggende på låret hele dagen. Fri frakt over 599 kr.</p>
+<p class="tittel">Boxere som holder seg på plass</p>
+<a href="https://www.instagram.com/p/DgZXgCLAZ56/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Anmeldelse i chat Trude"><img data-feed="img/m_120249093600970678_feed.jpg" data-story="img/m_120249093600970678_story.jpg" src="img/m_120249093600970678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Anmeldelse i chat Trude"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">3B 05</span> Anmeldelse i chat Trude</p>
+<p class="body">Over 800 kunder gir bambusboxerne våre 4,7 av 5. De er myke, puster godt og blir liggende på låret hele dagen. Fri frakt over 599 kr.</p>
+<p class="tittel">Boxere som holder seg på plass</p>
+<a href="https://www.instagram.com/p/DgZXiY4gYNf/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Kundesitat i chat sitter som ett skudd"><img data-feed="img/m_120249093610000678_feed.jpg" data-story="img/m_120249093610000678_story.jpg" src="img/m_120249093610000678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Kundesitat i chat sitter som ett skudd"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">3B 09</span> Kundesitat i chat sitter som ett skudd</p>
+<p class="body">Over 800 kunder gir bambusboxerne våre 4,7 av 5. De er myke, puster godt og blir liggende på låret hele dagen. Fri frakt over 599 kr.</p>
+<p class="tittel">Boxere som holder seg på plass</p>
+<a href="https://www.instagram.com/p/DgZXfQfgYGK/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article><article class="ad">
+<div class="media"><button class="zoom" type="button" aria-label="Vis stort: Anmeldelse ruller seg opp i lysken"><img data-feed="img/m_120249093608470678_feed.jpg" data-story="img/m_120249093608470678_story.jpg" src="img/m_120249093608470678_feed.jpg" width="1080" height="1080" loading="lazy" alt="Anmeldelse ruller seg opp i lysken"></button></div>
+<div class="txt">
+<p class="navn"><span class="kode">3B 08</span> Anmeldelse ruller seg opp i lysken</p>
+<p class="body">Over 800 kunder gir bambusboxerne våre 4,7 av 5. De er myke, puster godt og blir liggende på låret hele dagen. Fri frakt over 599 kr.</p>
+<p class="tittel">Boxere som holder seg på plass</p>
+<a href="https://www.instagram.com/p/DgZXjEegKTC/" target="_blank" rel="noopener">Se på Instagram</a>
+</div></article></div></section>
+</section>
+<section class="kanal" id="sok"><div class="hd"><h2>Google Søk</h2>
+<p class="muted">Vises når noen søker etter Triathlon. Google velger selv hvilke overskrifter og beskrivelser som settes sammen.</p></div>
+<div class="sett"><article class="serp">
+<p class="spons">Sponset</p>
+<p class="url">triathlonwear.no/boxere/bambus</p>
+<p class="h">Triathlon Wear | Triathlon boxershorts | Offisiell nettbutikk</p>
+<p class="d">Myke boxershorts i bambusviskose som sitter på plass hele dagen. Bestill i dag. Jo flere du kjøper, jo lavere pris per boxer. 10 boxere for 990 kr.</p>
+<details><summary>Alle 15 overskrifter og 4 beskrivelser</summary>
+<ul class="chips"><li>Triathlon Wear</li><li>Triathlon boxershorts</li><li>Offisiell nettbutikk</li><li>Bambusboxere i pakke</li><li>Myke boxere som sitter godt</li><li>Sitter på plass hele dagen</li><li>10 boxere for 990 kr</li><li>Kryper ikke opp i skrittet</li><li>3 boxere for 349 kr</li><li>Fri frakt over 599 kr</li><li>Betal med Vipps eller Klarna</li><li>Bambusviskose og elastan</li><li>Bestill boxere fra Triathlon</li><li>Triathlon sokker</li><li>Fra 99 kr per boxer</li></ul>
+<ul class="lines"><li>Myke boxershorts i bambusviskose som sitter på plass hele dagen. Bestill i dag.</li><li>Jo flere du kjøper, jo lavere pris per boxer. 10 boxere for 990 kr.</li><li>Fri frakt over 599 kr. Betal med Vipps, Klarna eller kort.</li><li>Triathlon boxershorts og sokker rett fra vår egen nettbutikk.</li></ul></details>
+</article><article class="serp">
+<p class="spons">Sponset</p>
+<p class="url">triathlonwear.no/bambusboxere/jul</p>
+<p class="h">Triathlon boxer | Triathlon bambusboxere til jul | Bambusboxere fra Triathlon</p>
+<p class="d">Bambusboxerne fra Triathlon har lange ben, så de kryper ikke opp når du setter deg. Vi har 4,7 av 5 fra over 800 anmeldelser, og til jul får du fem boxere for 499 kr.</p>
+<details><summary>Alle 15 overskrifter og 4 beskrivelser</summary>
+<ul class="chips"><li>Triathlon boxer</li><li>Triathlon bambusboxere til jul</li><li>Bambusboxere fra Triathlon</li><li>Triathlon bokser i bambus</li><li>5 boxere for 499 kr</li><li>100 kr per boxer i fempakken</li><li>Sokker gratis med 3 boxere</li><li>10 boxere for 990 kr</li><li>Fempakken er bestselgeren vår</li><li>Fri frakt over 599 kr</li><li>Vi sender ordre fortløpende</li><li>Du trenger ingen rabattkode</li><li>Kryper ikke opp i skrittet</li><li>Myke boxere med lange ben</li><li>Norsk merke fra Kristiansand</li></ul>
+<ul class="lines"><li>Bambusboxerne fra Triathlon har lange ben, så de kryper ikke opp når du setter deg.</li><li>Vi har 4,7 av 5 fra over 800 anmeldelser, og til jul får du fem boxere for 499 kr.</li><li>Kjøper du 3 boxere for 349 kr, får du 3 par tennissokker gratis, og du trenger ingen kode.</li><li>Vi sender fortløpende, så du har pakken på 2 til 4 virkedager. Fri frakt over 599 kr.</li></ul></details>
+</article></div>
+</section>
+<section class="kanal" id="pmax"><div class="hd"><h2>Google Performance Max</h2>
+<p class="muted">Google setter selv sammen bilder, videoer og tekster under til annonser i Søk, Shopping, YouTube og Gmail. 40 bilder er i bruk.</p></div>
+<section class="sett"><div class="hd"><h3>Boxershorts: Alle</h3></div>
+<p class="lbl">Bilder <span class="ant">20</span></p><div class="masonry"><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426113664947.jpg" width="900" height="471" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426212178352.jpg" width="900" height="471" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426212372506.jpg" width="900" height="471" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426297288798.jpg" width="900" height="471" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426113372627.jpg" width="643" height="337" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_64231727580.jpg" width="900" height="899" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426212178367.jpg" width="900" height="899" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426113329562.jpg" width="900" height="900" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426114258581.jpg" width="900" height="900" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426211868365.jpg" width="528" height="528" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426212254345.jpg" width="900" height="900" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426297175572.jpg" width="479" height="479" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426297205653.jpg" width="415" height="415" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426297440307.jpg" width="900" height="900" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426113329544.jpg" width="806" height="1000" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426212369998.jpg" width="806" height="1000" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426211807024.jpg" width="900" height="1125" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426211971487.jpg" width="480" height="600" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426297498012.jpg" width="800" height="1000" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426114258008.jpg" width="900" height="1600" loading="lazy" alt="Annonsebilde"></button></div>
+<p class="lbl">Videoer <span class="ant">2</span></p><div class="ytgrid"><a class="yt" href="https://www.youtube.com/watch?v=HuIW6_Z_urY" target="_blank" rel="noopener"><img src="img/yt_HuIW6_Z_urY.jpg" width="480" height="360" loading="lazy" alt="Video på YouTube"><span>Spill av</span></a><a class="yt" href="https://www.youtube.com/watch?v=OJ5CGnDC-kI" target="_blank" rel="noopener"><img src="img/yt_OJ5CGnDC-kI.jpg" width="480" height="360" loading="lazy" alt="Video på YouTube"><span>Spill av</span></a></div>
+<p class="lbl">Overskrifter</p><ul class="chips"><li>Spar opptil 1000 kr</li><li>Ingen kløe, ingen rulling</li><li>Bambusboxere i pakke</li><li>3 bambusboxere for 349 kr</li><li>Triathlon bambusboxere</li><li>Boxere som ikke ruller seg</li><li>Boxere av 93 % bambus</li><li>Perfekt til trening og hverdag</li><li>Betal med Vipps eller Klarna</li><li>10 bambusboxere for 990 kr</li><li>Bambusboxere fra 199 kr</li><li>Fri retur og rask levering</li><li>Sitter på plass hele dagen</li><li>4,7 av 5 fra 800+ anmeldelser</li><li>Myke boxere med lange ben</li></ul>
+<p class="lbl">Lange overskrifter</p><ul class="lines"><li>Lei av boxere som ruller seg opp og klør? Bytt til bambus fra 199 kr</li><li>Få 10 bambusboxere for 990 kr og spar 1000 kr. Fri retur og rask levering</li><li>Boxere som holder deg tørr og sval, enten du trener eller sitter på jobb</li><li>Bambusboxere med lange ben som blir liggende på låret hele dagen</li><li>Myke bambusboxere som puster godt. 10 stk for 990 kr og fri frakt over 599 kr</li></ul>
+<p class="lbl">Beskrivelser</p><ul class="lines"><li>Spar opptil 1000 kr på bambusboxere i pakke. Fri retur</li><li>Betal med Vipps, Klarna eller kort. Fri retur hvis størrelsen ikke passer</li><li>Sitter pent i livet uten å rulle seg opp. Holder formen vask etter vask på 40 grader</li><li>93 % bambus gir silkemyke boxere som puster godt og motvirker lukt naturlig</li><li>4,7 av 5 fra over 800 anmeldelser. Bestill i dag, levering på 2 til 4 virkedager.</li></ul>
+</section><section class="sett"><div class="hd"><h3>Jul · 5 for 499 og sokker (t.o.m. 20.12)</h3></div>
+<p class="lbl">Bilder <span class="ant">20</span></p><div class="masonry"><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426113664947.jpg" width="900" height="471" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426212178352.jpg" width="900" height="471" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426212372506.jpg" width="900" height="471" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426297288798.jpg" width="900" height="471" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_64231727580.jpg" width="900" height="899" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426212178367.jpg" width="900" height="899" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426113329562.jpg" width="900" height="900" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426114258581.jpg" width="900" height="900" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_444916854266.jpg" width="900" height="900" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_444916854269.jpg" width="900" height="900" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_445019188537.jpg" width="900" height="900" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426113329544.jpg" width="806" height="1000" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426212369998.jpg" width="806" height="1000" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_426211971487.jpg" width="480" height="600" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_444916645910.jpg" width="900" height="1125" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_444916852160.jpg" width="900" height="1125" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_445019198161.jpg" width="900" height="1125" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_444916850660.jpg" width="900" height="1600" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_444916850663.jpg" width="900" height="1600" loading="lazy" alt="Annonsebilde"></button><button class="zoom" type="button" aria-label="Vis stort"><img src="img/g_445019166919.jpg" width="900" height="1600" loading="lazy" alt="Annonsebilde"></button></div>
+<p class="lbl">Videoer <span class="ant">5</span></p><div class="ytgrid"><a class="yt" href="https://www.youtube.com/watch?v=qvPkq1hOpNk" target="_blank" rel="noopener"><img src="img/yt_qvPkq1hOpNk.jpg" width="480" height="360" loading="lazy" alt="Video på YouTube"><span>Spill av</span></a><a class="yt" href="https://www.youtube.com/watch?v=_bEM-IlK0Ps" target="_blank" rel="noopener"><img src="img/yt__bEM-IlK0Ps.jpg" width="480" height="360" loading="lazy" alt="Video på YouTube"><span>Spill av</span></a><a class="yt" href="https://www.youtube.com/watch?v=phEFY76YhWk" target="_blank" rel="noopener"><img src="img/yt_phEFY76YhWk.jpg" width="480" height="360" loading="lazy" alt="Video på YouTube"><span>Spill av</span></a><a class="yt" href="https://www.youtube.com/watch?v=bx9EWM3iLGM" target="_blank" rel="noopener"><img src="img/yt_bx9EWM3iLGM.jpg" width="480" height="360" loading="lazy" alt="Video på YouTube"><span>Spill av</span></a><a class="yt" href="https://www.youtube.com/watch?v=aB8DZPLRvkQ" target="_blank" rel="noopener"><img src="img/yt_aB8DZPLRvkQ.jpg" width="480" height="360" loading="lazy" alt="Video på YouTube"><span>Spill av</span></a></div>
+<p class="lbl">Overskrifter</p><ul class="chips"><li>10 bambusboxere for 990 kr</li><li>Fri frakt over 599 kr</li><li>4,7 av 5 fra 800+ anmeldelser</li><li>Kryper ikke opp i skrittet</li><li>Lange ben som blir liggende</li><li>Levering på 2 til 4 virkedager</li><li>Myk viskose fra bambus</li><li>Bambusboxere til jul</li><li>Bambus boxershorts til herre</li><li>100 kr per boxer i fempakken</li><li>Sokker gratis med 3 boxere</li><li>Fempakken er bestselgeren vår</li><li>Du trenger ingen rabattkode</li><li>Norsk merke fra Kristiansand</li><li>5 bambusboxere for 499 kr</li></ul>
+<p class="lbl">Lange overskrifter</p><ul class="lines"><li>Kjøper du 3 boxere, får du 3 par tennissokker gratis i samme pakke</li><li>Vi har 4,7 av 5 fra over 800 anmeldelser, og mykheten er det kundene skriver mest om</li><li>Bambusboxere med lange ben som blir liggende på låret, også når du setter deg i bilen</li><li>Til jul får du fem bambusboxere for 499 kr, og da koster hver boxer bare 100 kr</li><li>Ta 10 boxere for 990 kr, så blir det 99 kr per boxer og fri frakt i postkassen</li></ul>
+<p class="lbl">Beskrivelser</p><ul class="lines"><li>Fempakken er bestselgeren vår, og til jul koster den 499 kr. Det blir 100 kr per boxer.</li><li>Vi sender fortløpende, og pakken kommer på 2 til 4 virkedager. Fri frakt over 599 kr.</li><li>Myke bambusboxere som ikke kryper opp i skrittet.</li><li>Kjøper du 3 boxere for 349 kr, får du 3 par tennissokker gratis, og du trenger ingen kode.</li><li>Boxerne har lange ben som blir liggende på låret, og de tåler vask på 40 grader.</li></ul>
+</section>
+</section>
+<section class="kanal" id="shopping"><div class="hd"><h2>Google Shopping</h2></div>
+<p>Shopping viser produktene rett fra nettbutikken, med bilde, navn og pris, når noen søker etter boxere på Google. Det lages ingen egne annonser her. Produktgruppene som går nå:</p>
+<ul class="chips"><li>Bambus 10-pakk</li><li>Bambus 3-pakk</li><li>Bambus 5-pakk</li><li>Bambus enkelt</li><li>Øvrig</li><li>Bomull</li></ul>
+</section>
+</main>
+<footer><div class="w">Laget av Arcads. Siden viser annonsene som var aktive 6. desember 2026.</div></footer>
+<dialog id="lb" aria-label="Stort bilde"><img alt=""></dialog>
+<script>
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.addEventListener('click',e=>{
+  const z=e.target.closest('.zoom');
+  if(z){const i=z.querySelector('img');lbi.src=i.currentSrc||i.src;lbi.alt=i.alt;lb.showModal();return}
+  if(e.target===lb||e.target===lbi){lb.close();return}
+  const b=e.target.closest('.body');if(b)b.classList.toggle('open');
+  const f=e.target.closest('.fmt button');
+  if(f){document.body.classList.toggle('story',f.dataset.f==='story');document.querySelectorAll('.fmt button').forEach(x=>x.setAttribute('aria-pressed',x===f));
+    document.querySelectorAll('img[data-feed],img[data-story]').forEach(i=>{const s=i.dataset[f.dataset.f]||i.dataset.feed||i.dataset.story;if(s){i.removeAttribute('width');i.removeAttribute('height');i.src=s}})}
+});
+</script>
+</body>
+</html>
