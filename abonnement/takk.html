@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Takk-side – fast levering (forhåndsvisning)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121212;--mint:#CAE0C7;--g:#2E6B2A;--txt:#545454;--line:#dedede}
+*{box-sizing:border-box}body{margin:0;background:#fff;font:400 15.5px/1.45 'Barlow Semi Condensed',sans-serif;color:var(--ink)}
+.flag{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:9;background:#121212;color:#fff;font:600 13px/1 system-ui;padding:8px 14px;border-radius:99px;opacity:.88}
+header{padding:16px;display:flex;justify-content:center;border-bottom:1px solid var(--line)}header img{height:36px}
+.sumbar{background:#f5f5f5;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;justify-content:space-between;font-size:15px}
+.sumbar a{color:#1a5fb4}
+main{max-width:560px;margin:0 auto;padding:22px 18px 70px}
+.hello{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.ok{width:44px;height:44px;border-radius:50%;border:2px solid #1a5fb4;display:flex;align-items:center;justify-content:center;flex:0 0 44px}
+.hello small{color:var(--txt);display:block}.hello b{font-size:22px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 4px;font-size:17px}.card p{margin:0;color:var(--txt)}
+/* tilbudsblokk */
+.abo{border:2px solid var(--ink);border-radius:12px;padding:16px;margin-bottom:14px;background:#fbfcfb}
+.eyebrow{display:inline-block;background:var(--mint);font-size:12.5px;font-weight:700;letter-spacing:.03em;padding:3px 9px;border-radius:99px;margin-bottom:8px}
+.abo h2{margin:0 0 6px;font-size:21px;line-height:1.2}
+.abo .lead{margin:0 0 12px;color:var(--txt)}
+.freq{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}.freq span{width:100%;font-size:14px;color:var(--txt)}
+.freq i{font-style:normal;font-weight:600;font-size:14px;border:1.5px solid rgba(18,18,18,.25);border-radius:99px;padding:6px 13px;cursor:pointer;background:#fff}
+.freq i.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:5px;font-size:14.5px}ul li:before{content:"✓  ";color:var(--g);font-weight:700}
+.price{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:10px;margin-bottom:12px}
+.price b{font-size:20px}.price s{color:#888;margin-right:6px}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:14px;font:700 17px 'Barlow Semi Condensed';cursor:pointer;text-align:center}
+.btn.main{background:var(--ink);color:#fff}
+.btn.sec{background:none;color:var(--ink);text-decoration:underline;font-weight:600;font-size:15px;padding:10px}
+.small{font-size:13px;color:var(--txt);text-align:center;margin:8px 0 0}
+.kort{display:none}.steg2 .kort{display:block}.steg2 .s1{display:none}
+.fld{border:1px solid #c9c9c9;border-radius:8px;padding:12px;margin-bottom:8px;color:#888;background:#fff}
+.row{display:flex;gap:8px}.row .fld{flex:1}
+.paybtns{display:flex;gap:8px;margin-bottom:10px}.paybtns div{flex:1;border:1px solid #c9c9c9;border-radius:8px;padding:11px;text-align:center;font-weight:700;background:#fff}
+.done{display:none;text-align:center;padding:8px 0}.ferdig .done{display:block}.ferdig .s1,.ferdig .kort{display:none}
+.done .big{font-size:20px;font-weight:700;margin:6px 0}
+.mind{display:none;text-align:center;padding:8px 0}.minnet .mind{display:block}.minnet .s1,.minnet .kort{display:none}
+</style><script>if(window.self!==window.top){document.documentElement.classList.add("innebygd")}</script><style>.innebygd .flag,.innebygd .top{display:none!important}</style></head><body>
+<div class="flag">FORHÅNDSVISNING · ikke i nettbutikken</div>
+<header><img src="logo.png" alt="Triathlon"></header>
+<div class="sumbar"><a>Vis ordresammendrag ▾</a><b>549,00 kr</b></div>
+<main>
+  <div class="hello">
+    <span class="ok"><svg width="22" viewBox="0 0 24 24" fill="none" stroke="#1a5fb4" stroke-width="2.6"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <div><small>Bestilling #18245</small><b>Takk, Ola!</b></div>
+  </div>
+
+  <div class="abo" id="abo">
+    <!-- steg 1: tilbudet -->
+    <div class="s1">
+      <span class="eyebrow">KUN FOR DEG SOM NETTOPP HANDLET</span>
+      <h2>Vil du slippe å huske neste gang?</h2>
+      <p class="lead">Vi sender deg nye boxere i samme farge og størrelse (sort, L) på fast tidspunkt, så skuffen alltid er full.</p>
+      <div class="freq" id="freq"><span>Hvor ofte?</span></div>
+      <ul>
+        <li>1 ekstra boxer i neste pakke (6 for prisen av 5)</li>
+        <li>Fri frakt i postkassen, hver gang</li>
+        <li>Ingen binding. Hopp over eller si opp med ett klikk</li>
+        <li>Beskjed på e-post 7 dager før hver levering</li>
+      </ul>
+      <div class="price"><span id="neste">Neste pakke ca. 16. juni 2027</span><span><s>549 kr</s><b>499 kr</b></span></div>
+      <button class="btn main" id="ja">Ja, send neste automatisk</button>
+      <p class="small">Ingenting trekkes nå. Du betaler først når neste pakke sendes.</p>
+      <button class="btn sec" id="minn">Nei takk, men minn meg på det</button>
+    </div>
+    <!-- steg 2: kort (Vipps/Klarna kan ikke brukes til faste trekk) -->
+    <div class="kort">
+      <h2 style="margin:0 0 4px;font-size:19px">Legg til kort for neste pakke</h2>
+      <p class="lead" style="margin:0 0 12px;color:var(--txt)">Vipps og Klarna kan ikke brukes til faste leveranser, derfor trenger vi et kort. <b>Ingenting trekkes nå.</b></p>
+      <div class="paybtns"><div> Pay</div><div>G Pay</div></div>
+      <div class="fld">Kortnummer</div>
+      <div class="row"><div class="fld">MM / ÅÅ</div><div class="fld">CVC</div></div>
+      <button class="btn main" id="bekreft">Start fast levering</button>
+      <p class="small" id="vilk">499 kr trekkes ca. 16. juni 2027. Du får e-post 7 dager før, og kan hoppe over eller si opp med ett klikk.</p>
+    </div>
+    <div class="done">
+      <div style="font-size:34px">✓</div>
+      <div class="big">Fast levering er startet</div>
+      <p style="color:var(--txt);margin:0" id="doneTxt"></p>
+    </div>
+    <div class="mind">
+      <div style="font-size:30px">🔔</div>
+      <div class="big" style="font-size:20px;font-weight:700;margin:6px 0">Vi minner deg på det</div>
+      <p style="color:var(--txt);margin:0" id="mindTxt"></p>
+    </div>
+  </div>
+
+  <div class="card"><h3>Bestillingen din er bekreftet</h3><p>Du får en e-post med bekreftelse og sporing når pakken er sendt.</p></div>
+  <div class="card"><h3>Kundeinformasjon</h3><p>Ola Nordmann · Storgata 1, 4611 Kristiansand<br>Betalt med Vipps · 549,00 kr</p></div>
+</main>
+<script>
+var mnd=6,M=['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'],$=function(i){return document.getElementById(i)};
+function dato(){var d=new Date();d.setMonth(d.getMonth()+mnd);return d.getDate()+'. '+M[d.getMonth()]+' '+d.getFullYear();}
+function tegn(){var f=$('freq');f.querySelectorAll('i').forEach(function(x){x.remove()});
+ [3,6,12].forEach(function(m){var i=document.createElement('i');i.textContent='Hver '+m+'. mnd';if(m===mnd)i.className='on';i.onclick=function(){mnd=m;tegn()};f.appendChild(i)});
+ $('neste').textContent='Neste pakke ca. '+dato();
+ $('vilk').textContent='499 kr trekkes ca. '+dato()+'. Du får e-post 7 dager før, og kan hoppe over eller si opp med ett klikk.';
+ $('doneTxt').textContent='6 boxere (sort, L) kommer ca. '+dato()+'. Du får e-post 7 dager før.';
+ $('mindTxt').textContent='Du får en e-post ca. '+dato()+' med kurven klar. Betal med Vipps som i dag.';}
+$('ja').onclick=function(){$('abo').classList.add('steg2')};
+$('bekreft').onclick=function(){$('abo').classList.remove('steg2');$('abo').classList.add('ferdig')};
+$('minn').onclick=function(){$('abo').classList.add('minnet')};
+tegn();
+</script></body></html>
